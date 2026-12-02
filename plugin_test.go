@@ -503,6 +503,24 @@ func TestParseTo(t *testing.T) {
 	assert.Empty(t, ids)
 }
 
+func TestParseToEmptyChatID(t *testing.T) {
+	cases := []struct {
+		name string
+		to   []string
+		want []int64
+	}{
+		{name: "colon", to: []string{":"}, want: nil},
+		{name: "colon and space", to: []string{": "}, want: nil},
+		{name: "empty entry before valid id", to: []string{":", "123"}, want: []int64{123}},
+		{name: "repro 123 and colon", to: []string{"123", ":"}, want: []int64{123}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			assert.Equal(t, tc.want, parseTo(tc.to, "a@gmail.com", false))
+		})
+	}
+}
+
 func TestGlobList(t *testing.T) {
 	var input []string
 	var result []string
