@@ -347,6 +347,9 @@ func parseTo(to []string, authorEmail string, matchEmail bool) []int64 {
 
 	for _, value := range trimElement(to) {
 		idArray := trimElement(strings.Split(value, ":"))
+		if len(idArray) == 0 {
+			continue
+		}
 
 		// check id
 		id, err := strconv.ParseInt(idArray[0], 10, 64)
